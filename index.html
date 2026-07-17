@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-
-<html class="scroll-smooth" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Subam Realestates | Luxury Land Investments South India</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<style>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Shrishti Realestate | Premium Property Investments South India</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
         :root {
             --glass-bg: rgba(250, 249, 246, 0.4);
             --glass-border: rgba(255, 255, 255, 0.3);
@@ -21,6 +20,12 @@
             -webkit-backdrop-filter: blur(25px);
             border: 1px solid var(--glass-border);
             box-shadow: var(--inner-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .liquid-glass:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(23, 47, 20, 0.1);
         }
 
         .liquid-glass-dark {
@@ -34,9 +39,22 @@
             transform: scale(1.1);
         }
 
+        .ken-burns img {
+            transition: transform 0.6s ease-out;
+        }
+
         .liquid-shake:active {
             transform: scale(0.96);
             transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .liquid-shake {
+            transition: all 0.3s ease;
+        }
+
+        .liquid-shake:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(23, 47, 20, 0.15);
         }
 
         .hero-pattern {
@@ -62,8 +80,100 @@
                 left: 11px;
             }
         }
+
+        /* Gradient text effect */
+        .gradient-text {
+            background: linear-gradient(135deg, #172f14 0%, #775a19 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scroll animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Smooth transitions */
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details > summary {
+            list-style: none;
+        }
+
+        /* Badge animation */
+        .badge-shine {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .badge-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Button glow */
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-glow:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Card stack effect */
+        .card-stack {
+            perspective: 1000px;
+        }
+
+        .card-stack > div {
+            transition: transform 0.3s ease;
+        }
+
+        .card-stack:hover > div:nth-child(2) {
+            transform: translateY(8px) translateX(8px);
+        }
+
+        .card-stack:hover > div:nth-child(3) {
+            transform: translateY(16px) translateX(16px);
+        }
     </style>
-<script id="tailwind-config">
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -127,7 +237,7 @@
                     spacing: {
                         "gutter": "24px",
                         "unit": "8px",
-                        "margin-mobile": "20px",
+                        "margin-mobile": "16px",
                         "margin-desktop": "80px",
                         "container-max": "1440px"
                     },
@@ -143,10 +253,10 @@
                     fontSize: {
                         "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
                         "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
-                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "fontWeight": "700" }],
-                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
-                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-lg": ["56px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["28px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg": ["42px", { "lineHeight": "1.2", "fontWeight": "600" }],
                         "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
                     }
                 },
@@ -154,565 +264,547 @@
         }
     </script>
 </head>
-<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
-<!-- Top Navigation -->
-<header class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-3xl shadow-[0_60px_60px_-15px_rgba(23,47,20,0.02)] border-b border-white/30">
-<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
-<div class="font-display-lg text-headline-md text-primary tracking-tight">Subam Realestates</div>
-<nav class="hidden md:flex gap-8 items-center">
-<a class="text-on-surface hover:text-secondary transition-colors font-medium" href="#services">Services</a>
-<a class="text-on-surface hover:text-secondary transition-colors font-medium" href="#investment">Investment</a>
-<a class="text-on-surface hover:text-secondary transition-colors font-medium" href="#locations">Locations</a>
-<a class="text-on-surface hover:text-secondary transition-colors font-medium" href="#about">About</a>
-<button class="bg-primary text-secondary-fixed px-6 py-2.5 rounded-full font-semibold liquid-shake hover:bg-primary-container transition-all">Consult Now</button>
-</nav>
-<button class="md:hidden text-primary">
-<span class="material-symbols-outlined">menu</span>
-</button>
-</div>
-</header>
-<main class="pt-24">
-<!-- Hero Section -->
-<section class="relative min-h-[90vh] flex items-center px-margin-mobile md:px-margin-desktop overflow-hidden">
-<div class="absolute inset-0 hero-pattern -z-10"></div>
-<!-- Decorative Light Element -->
-<div class="absolute -top-48 -right-48 w-96 h-96 bg-primary-fixed/20 rounded-full blur-[120px]"></div>
-<div class="max-w-4xl mx-auto text-center space-y-8 relative z-10">
-<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 text-primary border border-primary/10">
-<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-<span class="font-label-sm uppercase tracking-widest">Premium Land Consultancy</span>
-</div>
-<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">
-                    Invest in Verified Lands Across South India
-                </h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
-                    With over 20+ years of deep-rooted expertise, we guide you through the complexities of real estate with transparency and precision.
-                </p>
-<div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-<button class="bg-primary text-secondary-fixed px-10 py-4 rounded-full font-semibold text-lg liquid-shake flex items-center justify-center gap-2">
-<span class="material-symbols-outlined">chat</span>
-                        WhatsApp Advice
-                    </button>
-<button class="border-2 border-secondary text-secondary px-10 py-4 rounded-full font-semibold text-lg hover:bg-secondary/5 transition-all flex items-center justify-center gap-2">
-<span class="material-symbols-outlined">call</span>
-                        Speak with Expert
-                    </button>
-</div>
-<!-- Trust Badges -->
-<div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-16 border-t border-outline-variant/30 mt-12">
-<div class="flex flex-col items-center gap-2">
-<span class="material-symbols-outlined text-secondary text-3xl">verified</span>
-<span class="font-semibold text-primary">20+ Years</span>
-</div>
-<div class="flex flex-col items-center gap-2">
-<span class="material-symbols-outlined text-secondary text-3xl">landscape</span>
-<span class="font-semibold text-primary">3000+ Acres</span>
-</div>
-<div class="flex flex-col items-center gap-2">
-<span class="material-symbols-outlined text-secondary text-3xl">visibility</span>
-<span class="font-semibold text-primary">Transparent</span>
-</div>
-<div class="flex flex-col items-center gap-2">
-<span class="material-symbols-outlined text-secondary text-3xl">handshake</span>
-<span class="font-semibold text-primary">Trusted</span>
-</div>
-</div>
-</div>
-</section>
-<!-- Trusted By Section -->
-<section class="py-24 bg-surface-container-low">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="grid md:grid-cols-2 gap-16 items-center">
-<div class="relative group">
-<div class="aspect-square rounded-2xl overflow-hidden shadow-2xl">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A serene landscape of rolling lush green hills in South India, with soft morning mist weaving through ancient trees. The lighting is golden and ethereal, suggesting a high-end, premium land investment opportunity. The style is professional architectural photography, rich in detail and natural beauty, evoking a sense of heritage and growth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWmB5buDhoH-WM1YcDp7emMfji3M8oKznZlev4oBod7kBPMRtWxZ6Oj8vq6MRObXBsy-ZJa_UilUHW_1aBS19iUFci9Z3FGLGqL9RvKqnVtp8w6YabgdlF-5e7XWxC7F1DCNzWOR_XwtrjGsJu8544Oh6D3l9OAxuDqXGWdQT92Ly2PEdtp_m0LnoNXoCEvNU_wcIQEECdHLkZuxtcqzg5qpGC-FrLjDu24N4C23tpjtjqMGJpHx3R"/>
-</div>
-<!-- Glass Card Overlay -->
-<div class="absolute -bottom-8 -right-8 p-8 liquid-glass rounded-xl max-w-xs hidden md:block">
-<p class="font-body-md italic text-primary">"Our vision is to simplify land investment for every aspiring owner in South India."</p>
-</div>
-</div>
-<div class="space-y-6">
-<h2 class="font-headline-lg text-headline-lg text-primary">A Legacy of Trust for Every Dream</h2>
-<p class="text-body-lg text-on-surface-variant leading-relaxed">
-                            We take pride in our narrative of helping strategic investors, ambitious business owners, and growing families secure their future. Whether it's a legacy farm, a commercial hub, or a residential plot, our journey is defined by the successes of those who trusted our vision.
-                        </p>
-<div class="pt-4 space-y-4">
-<div class="flex gap-4 items-start">
-<div class="bg-secondary/10 p-2 rounded-lg">
-<span class="material-symbols-outlined text-secondary">trending_up</span>
-</div>
-<div>
-<h4 class="font-bold text-primary">For Investors</h4>
-<p class="text-on-surface-variant">Strategic high-growth land acquisition and portfolio diversification.</p>
-</div>
-</div>
-<div class="flex gap-4 items-start">
-<div class="bg-secondary/10 p-2 rounded-lg">
-<span class="material-symbols-outlined text-secondary">business_center</span>
-</div>
-<div>
-<h4 class="font-bold text-primary">For Business</h4>
-<p class="text-on-surface-variant">Commercial and industrial land solutions optimized for logistics and growth.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Journey in Numbers -->
-<section class="py-24 bg-primary text-secondary-fixed">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-<div class="space-y-2">
-<div class="text-5xl font-display-lg">20+</div>
-<div class="text-on-primary-fixed-variant uppercase tracking-widest font-label-sm">Years Expertise</div>
-</div>
-<div class="space-y-2">
-<div class="text-5xl font-display-lg">3000+</div>
-<div class="text-on-primary-fixed-variant uppercase tracking-widest font-label-sm">Acres Managed</div>
-</div>
-<div class="space-y-2">
-<div class="text-5xl font-display-lg">1000+</div>
-<div class="text-on-primary-fixed-variant uppercase tracking-widest font-label-sm">Happy Investors</div>
-</div>
-<div class="space-y-2">
-<div class="text-5xl font-display-lg">100%</div>
-<div class="text-on-primary-fixed-variant uppercase tracking-widest font-label-sm">Transparent</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Why Choose Us -->
-<section class="py-24">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center mb-16">
-<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Why Partners Choose Subam</h2>
-<div class="w-24 h-1 bg-secondary mx-auto rounded-full"></div>
-</div>
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-3 gap-8">
-<!-- Card 1 -->
-<div class="p-8 liquid-glass rounded-2xl space-y-4 hover:-translate-y-2 transition-transform duration-300">
-<span class="material-symbols-outlined text-4xl text-secondary">star_half</span>
-<h3 class="font-headline-md text-2xl text-primary">Unmatched Expertise</h3>
-<p class="text-on-surface-variant">Two decades of local knowledge ensuring you get the best market insights.</p>
-</div>
-<!-- Card 2 -->
-<div class="p-8 liquid-glass rounded-2xl space-y-4 hover:-translate-y-2 transition-transform duration-300">
-<span class="material-symbols-outlined text-4xl text-secondary">fact_check</span>
-<h3 class="font-headline-md text-2xl text-primary">Verified Properties</h3>
-<p class="text-on-surface-variant">Strict 12-point verification process for every single plot of land we represent.</p>
-</div>
-<!-- Card 3 -->
-<div class="p-8 liquid-glass rounded-2xl space-y-4 hover:-translate-y-2 transition-transform duration-300">
-<span class="material-symbols-outlined text-4xl text-secondary">description</span>
-<h3 class="font-headline-md text-2xl text-primary">Seamless Documentation</h3>
-<p class="text-on-surface-variant">We handle the paperwork, legalities, and registration so you don't have to.</p>
-</div>
-<!-- Card 4 -->
-<div class="p-8 liquid-glass rounded-2xl space-y-4 hover:-translate-y-2 transition-transform duration-300">
-<span class="material-symbols-outlined text-4xl text-secondary">payments</span>
-<h3 class="font-headline-md text-2xl text-primary">Transparent Pricing</h3>
-<p class="text-on-surface-variant">No hidden fees, no brokerage drama. Just clear, market-vetted valuations.</p>
-</div>
-<!-- Card 5 -->
-<div class="p-8 liquid-glass rounded-2xl space-y-4 hover:-translate-y-2 transition-transform duration-300">
-<span class="material-symbols-outlined text-4xl text-secondary">person_pin</span>
-<h3 class="font-headline-md text-2xl text-primary">Personalized Advice</h3>
-<p class="text-on-surface-variant">Every investor is unique. Our advice is tailored to your long-term goals.</p>
-</div>
-<!-- Card 6 -->
-<div class="p-8 liquid-glass rounded-2xl space-y-4 hover:-translate-y-2 transition-transform duration-300">
-<span class="material-symbols-outlined text-4xl text-secondary">support_agent</span>
-<h3 class="font-headline-md text-2xl text-primary">Long-Term Support</h3>
-<p class="text-on-surface-variant">Our relationship doesn't end at registration. We help with future management.</p>
-</div>
-</div>
-</section>
-<!-- Services Section -->
-<section class="py-24 bg-surface-container" id="services">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
-<div class="max-w-xl">
-<h2 class="font-headline-lg text-headline-lg text-primary">Expert Solutions for Land Mastery</h2>
-</div>
-<p class="text-on-surface-variant text-lg">Comprehensive services for every scale of investment.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-<div class="group relative aspect-[4/5] rounded-2xl overflow-hidden liquid-glass border-none">
-<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A group of professionals in business casual attire standing on a vast, open green field under a clear blue sky. They are looking over architectural blueprints and site maps. The scene is bright and professional, conveying expert land consulting. Soft morning light, luxury real estate aesthetic, high-end commercial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiZ_f9N8AKeIUhqc2F3tdD3Ayy8EaZ08QebPHHqKRhXPka-kqO8HvuEd4WgmhTVndtHIEjcn7sgfs-3lOhUFwVjNEAr4Ye8O0AuR_dn_c91p0y4CYq2C6ukwI-EjLIKbciNx_KzdRyKMvrChf6G8gKuTCtdRJOq4WpmpfT7_STij_BBYYwzjK-sdDJSRuvh-4Sy0uYHPr5oNMqQvJLZx0eo3IIXupOHY1K79Z1EKR4orgqusCr9Ws9"/>
-<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent p-8 flex flex-col justify-end text-white">
-<h3 class="font-headline-md text-2xl mb-2">Land Consulting</h3>
-<p class="text-sm opacity-80">Strategic advice for large-scale land acquisitions and development.</p>
-</div>
-</div>
-<div class="group relative aspect-[4/5] rounded-2xl overflow-hidden liquid-glass border-none">
-<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An expansive view of fertile agricultural land in South India, with neat rows of coconut palms and vibrant green crops. The lighting is rich and saturated, highlighting the productivity of the soil. A small, high-end farmhouse is visible in the distance. Professional landscape photography for agricultural real estate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi_pUH2v0iQer294FOnWYqkz1qJlL_euIe_AuVPJn9GBkGZjFm_15UNrlE49aCVTFpD8TcVStmVBvu3IyJR_4lMYSzWpHRvUtOQEiPljBR44JWjg-CEy_JYB-d5XAEeKooaxfh91aPt5kayyRKBDMe0gUo6gfxm_wfWAqFSALxAr93v4BKUcST5PmPWpD4S3Rx_TG5R96ZebZ3JkYJgfaaZbnTmrmATsUHpzqL2DVzydPd-j2KObE_"/>
-<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent p-8 flex flex-col justify-end text-white">
-<h3 class="font-headline-md text-2xl mb-2">Ag Land &amp; Plots</h3>
-<p class="text-sm opacity-80">Prime farmland and residential plots in high-growth corridors.</p>
-</div>
-</div>
-<div class="group relative aspect-[4/5] rounded-2xl overflow-hidden liquid-glass border-none lg:row-span-1">
-<div class="absolute inset-0 liquid-glass-dark p-8 flex flex-col justify-center gap-6">
-<div class="space-y-4">
-<div class="flex items-center gap-4 border-b border-white/10 pb-4">
-<span class="material-symbols-outlined text-secondary-fixed">gavel</span>
-<span class="text-white font-semibold">Legal &amp; Registration</span>
-</div>
-<div class="flex items-center gap-4 border-b border-white/10 pb-4">
-<span class="material-symbols-outlined text-secondary-fixed">architecture</span>
-<span class="text-white font-semibold">Planning &amp; Layout</span>
-</div>
-<div class="flex items-center gap-4">
-<span class="material-symbols-outlined text-secondary-fixed">apartment</span>
-<span class="text-white font-semibold">Commercial Hubs</span>
-</div>
-</div>
-<button class="w-full py-4 rounded-xl border border-secondary-fixed text-secondary-fixed font-bold hover:bg-secondary-fixed hover:text-primary transition-all">View All Services</button>
-</div>
-</div>
-<div class="group relative aspect-[4/5] rounded-2xl overflow-hidden liquid-glass border-none">
-<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A futuristic, high-contrast aerial shot of a developing industrial zone at twilight. Sleek warehouse structures and paved roads are illuminated by modern LED streetlights. The aesthetic is clean, technological, and efficient. Dark forest green and cool silver tones, reflecting elite industrial investment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsO_qOhrj1YcDUEqkPkFjQZmMpZLByZCAPDdZxEkl2ZtK8DwwpMgeIbln5zfQ8s8BYnanBcttPAVo-AnL-ieVtmlwtBC5Q-AWJvuYpTPtTzEAI2De84OwhTq_4oiy-0TsceTmbLxqrfGX5rECSi9nWDezgVNVytO2ZGqqto6FDMUbG8koasrZAPck1jMpMIHWw1V8goXhiYusfPQqfwQyb4UW2z1muM8y9s2W-HQzMzzNaiAU6VUsl"/>
-<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent p-8 flex flex-col justify-end text-white">
-<h3 class="font-headline-md text-2xl mb-2">Industrial Zones</h3>
-<p class="text-sm opacity-80">Logistically superior sites for manufacturing and warehousing.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- How We Work Section -->
-<section class="py-24">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="grid md:grid-cols-3 gap-16">
-<div class="md:col-span-1">
-<h2 class="font-headline-lg text-headline-lg text-primary sticky top-32">The Subam Roadmap to Success</h2>
-</div>
-<div class="md:col-span-2 space-y-12">
-<!-- Step 1 -->
-<div class="relative pl-12 timeline-step">
-<div class="absolute -left-3 top-0 w-6 h-6 bg-secondary rounded-full flex items-center justify-center text-[10px] text-white font-bold ring-4 ring-background">1</div>
-<h4 class="font-headline-md text-xl text-primary mb-2">Understanding Goals</h4>
-<p class="text-on-surface-variant">We begin by listening. We understand your financial objectives, risk appetite, and vision for the land.</p>
-</div>
-<!-- Step 2 -->
-<div class="relative pl-12 timeline-step">
-<div class="absolute -left-3 top-0 w-6 h-6 bg-secondary rounded-full flex items-center justify-center text-[10px] text-white font-bold ring-4 ring-background">2</div>
-<h4 class="font-headline-md text-xl text-primary mb-2">Curated Shortlisting</h4>
-<p class="text-on-surface-variant">We hand-pick properties from our verified database that align perfectly with your defined criteria.</p>
-</div>
-<!-- Step 3 -->
-<div class="relative pl-12 timeline-step">
-<div class="absolute -left-3 top-0 w-6 h-6 bg-secondary rounded-full flex items-center justify-center text-[10px] text-white font-bold ring-4 ring-background">3</div>
-<h4 class="font-headline-md text-xl text-primary mb-2">Diligence &amp; Verification</h4>
-<p class="text-on-surface-variant">Every document is scrutinized. We provide you with a comprehensive title report and ground reality assessment.</p>
-</div>
-<!-- Step 4 -->
-<div class="relative pl-12 timeline-step">
-<div class="absolute -left-3 top-0 w-6 h-6 bg-secondary rounded-full flex items-center justify-center text-[10px] text-white font-bold ring-4 ring-background">4</div>
-<h4 class="font-headline-md text-xl text-primary mb-2">Negotiation &amp; Terms</h4>
-<p class="text-on-surface-variant">Transparent pricing ensures you get market-right rates. We mediate to find a win-win for all parties.</p>
-</div>
-<!-- Step 5 -->
-<div class="relative pl-12 timeline-step">
-<div class="absolute -left-3 top-0 w-6 h-6 bg-secondary rounded-full flex items-center justify-center text-[10px] text-white font-bold ring-4 ring-background">5</div>
-<h4 class="font-headline-md text-xl text-primary mb-2">Seamless Transfer</h4>
-<p class="text-on-surface-variant">From legal drafting to the registrar's office, we handle every step of the transaction smoothly.</p>
-</div>
-<!-- Step 6 -->
-<div class="relative pl-12">
-<div class="absolute -left-3 top-0 w-6 h-6 bg-secondary rounded-full flex items-center justify-center text-[10px] text-white font-bold ring-4 ring-background">6</div>
-<h4 class="font-headline-md text-xl text-primary mb-2">Continued Support</h4>
-<p class="text-on-surface-variant">We stay with you for property fencing, survey, and any future management needs.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Investment Opportunities -->
-<section class="py-24 bg-surface-container-high" id="investment">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="text-center mb-16">
-<h2 class="font-headline-lg text-headline-lg text-primary">High-Yield Opportunities</h2>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-<button class="flex flex-col items-center gap-4 p-6 liquid-glass rounded-2xl hover:bg-primary hover:text-white transition-all group">
-<span class="material-symbols-outlined text-3xl group-hover:text-secondary-fixed">agriculture</span>
-<span class="font-bold">Agri Land</span>
-</button>
-<button class="flex flex-col items-center gap-4 p-6 liquid-glass rounded-2xl hover:bg-primary hover:text-white transition-all group">
-<span class="material-symbols-outlined text-3xl group-hover:text-secondary-fixed">home_work</span>
-<span class="font-bold">Residential</span>
-</button>
-<button class="flex flex-col items-center gap-4 p-6 liquid-glass rounded-2xl hover:bg-primary hover:text-white transition-all group">
-<span class="material-symbols-outlined text-3xl group-hover:text-secondary-fixed">storefront</span>
-<span class="font-bold">Commercial</span>
-</button>
-<button class="flex flex-col items-center gap-4 p-6 liquid-glass rounded-2xl hover:bg-primary hover:text-white transition-all group">
-<span class="material-symbols-outlined text-3xl group-hover:text-secondary-fixed">factory</span>
-<span class="font-bold">Industrial</span>
-</button>
-<button class="flex flex-col items-center gap-4 p-6 liquid-glass rounded-2xl hover:bg-primary hover:text-white transition-all group">
-<span class="material-symbols-outlined text-3xl group-hover:text-secondary-fixed">cottage</span>
-<span class="font-bold">Farm Plots</span>
-</button>
-<button class="flex flex-col items-center gap-4 p-6 liquid-glass rounded-2xl hover:bg-primary hover:text-white transition-all group">
-<span class="material-symbols-outlined text-3xl group-hover:text-secondary-fixed">trending_up</span>
-<span class="font-bold">High Growth</span>
-</button>
-</div>
-</div>
-</section>
-<!-- Locations -->
-<section class="py-24" id="locations">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="flex items-center gap-8 mb-16">
-<h2 class="font-headline-lg text-headline-lg text-primary whitespace-nowrap">Prime Corridors</h2>
-<div class="h-[1px] w-full bg-outline-variant"></div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-<!-- Ooty -->
-<div class="group relative h-96 rounded-2xl overflow-hidden shadow-lg">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A misty, panoramic view of tea estates in Ooty, South India. The mountains are rolling and draped in a soft blue-grey fog, with vibrant green tea bushes carpeting the slopes. The lighting is soft and diffused, creating a serene, upscale atmosphere. Professional drone photography for luxury hill station property." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw_7L2bkHk6VG0I1M2TwrJhG0EcWeQFBbZUeuNM0Zsr00VcUv1bjfMPNJinT78FWunj3jE1rN1AL40W603J3EuUpxlgdfkcaADxgr4yo7gRYqeEupBV-AExDKK9Tks6jrHFpSWEKpfDm6KIxPdhmnP984G3DqKhxBWSYxp-FHURl_2v90kqQZkL0x9l37rYiN_n4lxYL2l1Kkf11Hll7U7uvyKdzI6M7piysOxgnnlysP9Pa6n42Go"/>
-<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent p-8 flex flex-col justify-end text-white">
-<h3 class="text-2xl font-bold">Ooty &amp; Nilgiris</h3>
-<p class="text-sm opacity-80">Luxury leisure &amp; sustainable farm living.</p>
-</div>
-</div>
-<!-- Coimbatore -->
-<div class="group relative h-96 rounded-2xl overflow-hidden shadow-lg">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A modern cityscape of Coimbatore at sunset, showing the blend of industrial growth and lush greenery. The Western Ghats form a majestic backdrop. Warm golden hour lighting reflecting off glass-fronted commercial buildings and green avenues. High-resolution urban landscape photography emphasizing progress and nature." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWRa3qRvLUO4xdJwdQSotjV6SnxPrtOvL0Y2mYqax__ZE6y2-WjLxhWZENS2rm8j95S1VUwx0BYD0H-eAStXN42icy8aSfectdSnpadLdTMGM9z-95tZ3Mr7v_TG6O97VXtwBIWf4F3JXG3Ygsl7291UqEq1ni1G7hppfFgio-HEYg6gmtpdC0ELgqHDkFL9zELWU_59rZh1eZcV1isvbPPRVdrVsK9hgC_a58GKr02zt3dbkQY--J"/>
-<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent p-8 flex flex-col justify-end text-white">
-<h3 class="text-2xl font-bold">Coimbatore</h3>
-<p class="text-sm opacity-80">The industrial heart of South India.</p>
-</div>
-</div>
-<!-- Karnataka -->
-<div class="group relative h-96 rounded-2xl overflow-hidden shadow-lg">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Vast, fertile farmlands in Karnataka under a dramatic sky with puffy white clouds. The soil is rich and dark, signifying agricultural potential. A small canal runs through the fields, reflecting the bright sunlight. The overall aesthetic is one of abundance and prosperity. High-end landscape photography for regional land investment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4E-3OcV2JMgP_J-dhW1UrX_JrIXcdLGvgbqmte-DPWlD0y8w_tKwUqwSrK3OkWsCq_P9zw3pFrbioWohTXUak4CeFbMmkOWpqCJw03y4Comp2jFK5yEMqA-jtKmqJdjCTwofFfpYQwBreem-fsuWrk19hPQsAPE5eB4NhvBQpOtlwEJG9itKPjx01_oYZnsOdou0mwOXchSxe86pAQo3_rdLbKZ091VRdc9ayPYvAfGlrRcl_8Osz"/>
-<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent p-8 flex flex-col justify-end text-white">
-<h3 class="text-2xl font-bold">Karnataka Hubs</h3>
-<p class="text-sm opacity-80">Strategic border expansions and growth zones.</p>
-</div>
-</div>
-</div>
-<div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
-<div class="p-4 bg-surface-container rounded-xl text-center font-bold text-primary">Kadambur</div>
-<div class="p-4 bg-surface-container rounded-xl text-center font-bold text-primary">Salem</div>
-<div class="p-4 bg-surface-container rounded-xl text-center font-bold text-primary">Erode</div>
-<div class="p-4 bg-surface-container rounded-xl text-center font-bold text-primary">Andhra Pradesh</div>
-</div>
-</div>
-</section>
-<!-- Meet the Expert -->
-<section class="py-24 bg-primary text-white overflow-hidden relative" id="about">
-<!-- Decorative circle -->
-<div class="absolute -bottom-48 -left-48 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[100px]"></div>
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
-<div class="grid md:grid-cols-2 gap-16 items-center">
-<div class="space-y-8">
-<div class="inline-block px-4 py-1 bg-secondary rounded-full font-label-sm uppercase tracking-widest text-primary">Our Philosophy</div>
-<h2 class="font-headline-lg text-headline-lg">We Help, Not Sell.</h2>
-<p class="text-body-lg opacity-80 leading-relaxed">
-                            At Subam Realestates, we believe land is more than just an asset—it's a legacy. For 20 years, our core mission has been to provide a sanctuary for investors where the primary goal is 'consultancy first.' We never push a sale; we only facilitate the right fit.
-                        </p>
-<div class="grid grid-cols-2 gap-8 pt-4">
-<div>
-<h4 class="text-secondary-fixed font-bold text-xl">Heritage</h4>
-<p class="text-sm opacity-60">Rooted in local culture and value systems.</p>
-</div>
-<div>
-<h4 class="text-secondary-fixed font-bold text-xl">Integrity</h4>
-<p class="text-sm opacity-60">Verified documentation is non-negotiable.</p>
-</div>
-</div>
-<button class="bg-secondary-fixed text-primary px-8 py-4 rounded-full font-bold liquid-shake">Read Our Full Story</button>
-</div>
-<div class="relative">
-<div class="aspect-[4/5] rounded-3xl overflow-hidden border-8 border-white/5">
-<img class="w-full h-full object-cover" data-alt="A portrait of a distinguished South Indian professional in his 50s, wearing a crisp white shirt and a sophisticated, light-toned linen jacket. He is standing in a brightly lit, modern office with subtle traditional Indian decor elements in the background. His expression is warm, welcoming, and exudes deep expertise and trust. Studio lighting, shallow depth of field, high-end editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSXWO6xCc9b4HeOkoN_X_VXv7XMbxf_fiXhv3UWKo_ymFdC7JiMUIhC8qxpUMSKAiO9mJZpKNMBNSBZxN9SncuWw-Bk9Z_WZa40LvPaMg0NLx_6U6QLIajIGHXAW3hnMzC7Cpugg7glDeTwflEt-tVZaJ9m10boZphVJY2mtyjtbxtYwr6LAsC5JmfBozk8az9vSrIL313NTR-nG-fxD6FfbNhFofS40ABqlz7WFwBp8tE7yZeQ047"/>
-</div>
-<!-- Expert Tag -->
-<div class="absolute -bottom-6 -right-6 p-6 bg-white text-primary rounded-2xl shadow-xl">
-<div class="font-bold text-lg">Senior Land Consultant</div>
-<div class="text-sm opacity-60">20+ Years in South India Real Estate</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Testimonials -->
-<section class="py-24 bg-surface-container-low">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center mb-16">
-<h2 class="font-headline-lg text-headline-lg text-primary">Voice of Our Investors</h2>
-</div>
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-3 gap-8">
-<div class="p-10 liquid-glass rounded-3xl space-y-6 flex flex-col justify-between">
-<p class="italic text-lg text-on-surface-variant">"Subam's transparency is refreshing. They pointed out potential risks in a property I liked, which saved me from a major legal hurdle later."</p>
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center font-bold text-secondary">RK</div>
-<div>
-<div class="font-bold">Rajesh Kumar</div>
-<div class="text-sm opacity-60">Portfolio Investor, Chennai</div>
-</div>
-</div>
-</div>
-<div class="p-10 liquid-glass rounded-3xl space-y-6 flex flex-col justify-between">
-<p class="italic text-lg text-on-surface-variant">"Bought my first acre through them. The registration process was so smooth, I didn't have to follow up even once."</p>
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center font-bold text-secondary">SM</div>
-<div>
-<div class="font-bold">Senthil M.</div>
-<div class="text-sm opacity-60">Business Owner, Erode</div>
-</div>
-</div>
-</div>
-<div class="p-10 liquid-glass rounded-3xl space-y-6 flex flex-col justify-between">
-<p class="italic text-lg text-on-surface-variant">"Their knowledge of the Ooty belt is unrivaled. They found me a perfect farm plot that has already appreciated 30%."</p>
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center font-bold text-secondary">AP</div>
-<div>
-<div class="font-bold">Ananya Prabhu</div>
-<div class="text-sm opacity-60">Architect, Bangalore</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- FAQ Section -->
-<section class="py-24">
-<div class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop">
-<h2 class="font-headline-lg text-headline-lg text-primary text-center mb-12">Frequently Asked Questions</h2>
-<div class="space-y-4">
-<!-- Q1 -->
-<details class="group liquid-glass rounded-2xl overflow-hidden" open="">
-<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary list-none">
-                            What is Subam's verification process?
-                            <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
-</summary>
-<div class="px-6 pb-6 text-on-surface-variant">
-                            We follow a 12-point legal and physical verification process, including parent document tracing for 30 years, survey boundary checks, and encumbrance verification.
+<body class="bg-surface text-on-surface font-body-md">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-surface/80 border-b border-outline-variant/30">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center py-4 md:py-6">
+            <div class="font-display-lg text-headline-md md:text-headline-lg text-primary font-bold tracking-tight">
+                Shrishti <span class="text-secondary">Realestate</span>
+            </div>
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="#why-us" class="text-on-surface hover:text-secondary transition-colors font-medium">Why Us</a>
+                <a href="#properties" class="text-on-surface hover:text-secondary transition-colors font-medium">Properties</a>
+                <a href="#process" class="text-on-surface hover:text-secondary transition-colors font-medium">Process</a>
+                <a href="#faq" class="text-on-surface hover:text-secondary transition-colors font-medium">FAQ</a>
+                <button class="bg-primary text-on-primary px-6 py-2 rounded-full font-bold hover:opacity-90 transition-opacity">Contact Us</button>
+            </div>
+            <button class="md:hidden p-2">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="py-20 md:py-32 px-margin-mobile md:px-margin-desktop relative overflow-hidden">
+            <div class="absolute inset-0 hero-pattern"></div>
+            <div class="absolute -top-40 -right-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-secondary/5 rounded-full blur-3xl"></div>
+
+            <div class="max-w-5xl mx-auto relative z-10">
+                <div class="flex flex-col gap-8">
+                    <div class="inline-flex items-center gap-2 w-fit">
+                        <div class="w-2 h-2 bg-secondary rounded-full"></div>
+                        <span class="text-label-sm text-secondary font-bold uppercase tracking-widest badge-shine">Premium Property Investments</span>
+                    </div>
+
+                    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary leading-tight">
+                        Invest in <span class="gradient-text">Premium Ground</span> with Confidence
+                    </h1>
+
+                    <p class="text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                        Discover handpicked properties across South India with guaranteed legal verification, transparent pricing, and lifetime support. Join 1500+ satisfied investors.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                        <button class="btn-glow bg-primary text-on-primary px-8 md:px-12 py-4 md:py-5 rounded-full font-bold text-lg md:text-base liquid-shake flex items-center justify-center gap-3 hover:bg-primary/90">
+                            <span class="material-symbols-outlined">chat</span>
+                            WhatsApp Expert
+                        </button>
+                        <button class="bg-secondary/10 text-secondary px-8 md:px-12 py-4 md:py-5 rounded-full font-bold border-2 border-secondary liquid-shake flex items-center justify-center gap-3 hover:bg-secondary/20 transition-all">
+                            <span class="material-symbols-outlined">play_arrow</span>
+                            Watch Demo
+                        </button>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-12 border-t border-outline-variant/20">
+                        <div class="fade-in-up">
+                            <div class="text-2xl md:text-3xl font-bold text-primary">1500+</div>
+                            <div class="text-sm text-on-surface-variant">Happy Investors</div>
                         </div>
-</details>
-<!-- Q2 -->
-<details class="group liquid-glass rounded-2xl overflow-hidden">
-<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary list-none">
-                            Do you charge brokerage?
-                            <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
-</summary>
-<div class="px-6 pb-6 text-on-surface-variant">
-                            Our pricing models are transparent. We work as consultants, ensuring you pay the fair market value without any hidden markups or typical brokerage drama.
+                        <div class="fade-in-up">
+                            <div class="text-2xl md:text-3xl font-bold text-secondary">₹500Cr+</div>
+                            <div class="text-sm text-on-surface-variant">Assets Managed</div>
                         </div>
-</details>
-<!-- Q3 -->
-<details class="group liquid-glass rounded-2xl overflow-hidden">
-<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary list-none">
-                            Can NRIs invest through you?
-                            <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
-</summary>
-<div class="px-6 pb-6 text-on-surface-variant">
-                            Absolutely. We have a dedicated desk for NRI investors, handling remote documentation, POA management, and repatriation compliant transactions.
+                        <div class="fade-in-up">
+                            <div class="text-2xl md:text-3xl font-bold text-primary">12 Years</div>
+                            <div class="text-sm text-on-surface-variant">Industry Trust</div>
                         </div>
-</details>
-<!-- Q4 -->
-<details class="group liquid-glass rounded-2xl overflow-hidden">
-<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary list-none">
-                            Which regions do you cover?
-                            <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
-</summary>
-<div class="px-6 pb-6 text-on-surface-variant">
-                            We specialize in Tamil Nadu (Coimbatore, Ooty, Salem, Erode), Karnataka, and select high-growth zones in Andhra Pradesh.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section id="why-us" class="py-20 md:py-28 px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16 md:mb-20">
+                    <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-primary mb-6">Why Choose Shrishti Realestate</h2>
+                    <p class="text-body-lg text-on-surface-variant max-w-3xl mx-auto">
+                        We don't just sell properties. We build lasting relationships with transparent practices and industry-leading expertise.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Card 1 -->
+                    <div class="liquid-glass rounded-2xl md:rounded-3xl p-6 md:p-8 flex flex-col gap-4 fade-in-up">
+                        <div class="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary text-2xl">verified_user</span>
                         </div>
-</details>
-<!-- Q5 -->
-<details class="group liquid-glass rounded-2xl overflow-hidden">
-<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary list-none">
-                            Do you provide post-purchase support?
-                            <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
-</summary>
-<div class="px-6 pb-6 text-on-surface-variant">
-                            Yes, we help with land survey, stone fencing, layout planning, and periodically checking for encroachments to protect your investment.
+                        <h3 class="font-headline-md text-headline-md text-primary">Legal Verification</h3>
+                        <p class="text-on-surface-variant leading-relaxed">12-point verification including 30-year parent document tracing, survey boundary checks, and encumbrance clearance.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="liquid-glass rounded-2xl md:rounded-3xl p-6 md:p-8 flex flex-col gap-4 fade-in-up">
+                        <div class="w-12 h-12 bg-secondary/20 rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-secondary text-2xl">account_balance_wallet</span>
                         </div>
-</details>
-<!-- Q6 -->
-<details class="group liquid-glass rounded-2xl overflow-hidden">
-<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary list-none">
-                            How long does the registration process take?
-                            <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
-</summary>
-<div class="px-6 pb-6 text-on-surface-variant">
-                            Typically, after due diligence (7-10 days), the actual registration can be completed within 2-3 working days depending on the sub-registrar's office slots.
+                        <h3 class="font-headline-md text-headline-md text-primary">Transparent Pricing</h3>
+                        <p class="text-on-surface-variant leading-relaxed">No hidden markups. No broker drama. Fair market pricing with complete cost breakdown upfront.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="liquid-glass rounded-2xl md:rounded-3xl p-6 md:p-8 flex flex-col gap-4 fade-in-up">
+                        <div class="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary text-2xl">public</span>
                         </div>
-</details>
-<!-- Q7 -->
-<details class="group liquid-glass rounded-2xl overflow-hidden">
-<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary list-none">
-                            Are all lands NA (Non-Agricultural) converted?
-                            <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
-</summary>
-<div class="px-6 pb-6 text-on-surface-variant">
-                            We have a mix. Some are pristine agricultural lands for farming, while others are DC converted/NA for residential or industrial use. We guide you on the specific conversion status of each property.
+                        <h3 class="font-headline-md text-headline-md text-primary">NRI Support</h3>
+                        <p class="text-on-surface-variant leading-relaxed">Dedicated NRI desk handling remote documentation, POA management, and repatriation-compliant transactions.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="liquid-glass rounded-2xl md:rounded-3xl p-6 md:p-8 flex flex-col gap-4 fade-in-up">
+                        <div class="w-12 h-12 bg-secondary/20 rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-secondary text-2xl">support_agent</span>
                         </div>
-</details>
-</div>
-</div>
-</section>
-<!-- Final CTA Section -->
-<section class="py-24 px-margin-mobile md:px-margin-desktop">
-<div class="max-w-5xl mx-auto p-12 md:p-20 liquid-glass rounded-[3rem] text-center space-y-8 border-none relative overflow-hidden">
-<!-- Abstract Bg Glow -->
-<div class="absolute -top-20 -left-20 w-64 h-64 bg-secondary/10 rounded-full blur-3xl"></div>
-<h2 class="font-headline-lg text-display-lg-mobile md:text-headline-lg text-primary relative z-10">Secure Your Legacy Today</h2>
-<p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto relative z-10">
-                    Join over 1000+ investors who found their ground with Subam. Let's discuss your investment goals over a cup of coffee.
-                </p>
-<div class="flex flex-col sm:flex-row gap-6 justify-center relative z-10">
-<button class="bg-primary text-secondary-fixed px-12 py-5 rounded-full font-bold text-lg liquid-shake flex items-center justify-center gap-3">
-<span class="material-symbols-outlined">chat</span>
-                        WhatsApp Expert
-                    </button>
-<button class="bg-secondary text-white px-12 py-5 rounded-full font-bold text-lg liquid-shake flex items-center justify-center gap-3 shadow-lg">
-<span class="material-symbols-outlined">call</span>
-                        Request Callback
-                    </button>
-</div>
-</div>
-</section>
-</main>
-<!-- Footer -->
-<footer class="bg-surface-container-highest w-full py-12 border-t border-outline-variant">
-<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-8 max-w-container-max mx-auto">
-<div class="space-y-4 text-center md:text-left">
-<div class="font-display-lg text-headline-md text-primary tracking-tight">Subam Realestates</div>
-<p class="font-body-md text-on-surface-variant">© 2024 Subam Realestates. All Rights Reserved.</p>
-</div>
-<div class="flex flex-wrap justify-center gap-8">
-<a class="text-on-surface-variant hover:text-secondary transition-colors font-medium" href="#">Privacy Policy</a>
-<a class="text-on-surface-variant hover:text-secondary transition-colors font-medium" href="#">Terms of Service</a>
-<a class="text-on-surface-variant hover:text-secondary transition-colors font-medium" href="#">LinkedIn</a>
-<a class="text-on-surface-variant hover:text-secondary transition-colors font-medium" href="#">Instagram</a>
-</div>
-</div>
-</footer>
-<script>
+                        <h3 class="font-headline-md text-headline-md text-primary">Lifetime Support</h3>
+                        <p class="text-on-surface-variant leading-relaxed">Post-purchase support including land survey, fencing, layout planning, and encroachment protection.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Properties Section -->
+        <section id="properties" class="py-20 md:py-28 px-margin-mobile md:px-margin-desktop">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16 md:mb-20">
+                    <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-primary mb-6">Featured Properties</h2>
+                    <p class="text-body-lg text-on-surface-variant max-w-3xl mx-auto">
+                        Handpicked investment opportunities across Tamil Nadu, Karnataka, and Andhra Pradesh with strong appreciation potential.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <!-- Property 1 -->
+                    <div class="liquid-glass rounded-2xl md:rounded-3xl overflow-hidden flex flex-col fade-in-up">
+                        <div class="h-48 md:h-56 bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center overflow-hidden relative">
+                            <div class="text-6xl opacity-30">🏞️</div>
+                            <div class="absolute top-4 right-4 bg-secondary text-white px-4 py-2 rounded-full text-sm font-bold">Farm Land</div>
+                        </div>
+                        <div class="p-6 md:p-8 flex-1 flex flex-col gap-4">
+                            <h3 class="font-headline-md text-primary">Ooty Belt Farm Land</h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-on-surface-variant">Size:</span>
+                                    <span class="font-bold">2.5 Acres</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-on-surface-variant">Price:</span>
+                                    <span class="font-bold">₹25 Lakhs</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-on-surface-variant">Appreciation:</span>
+                                    <span class="font-bold text-secondary">18% YoY</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold hover:opacity-90 transition-opacity mt-auto">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Property 2 -->
+                    <div class="liquid-glass rounded-2xl md:rounded-3xl overflow-hidden flex flex-col fade-in-up">
+                        <div class="h-48 md:h-56 bg-gradient-to-br from-secondary/20 to-primary/20 flex items-center justify-center overflow-hidden relative">
+                            <div class="text-6xl opacity-30">🏘️</div>
+                            <div class="absolute top-4 right-4 bg-primary text-white px-4 py-2 rounded-full text-sm font-bold">Residential</div>
+                        </div>
+                        <div class="p-6 md:p-8 flex-1 flex flex-col gap-4">
+                            <h3 class="font-headline-md text-primary">Bangalore Suburb Plot</h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-on-surface-variant">Size:</span>
+                                    <span class="font-bold">1.5 Acres</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-on-surface-variant">Price:</span>
+                                    <span class="font-bold">₹45 Lakhs</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-on-surface-variant">Appreciation:</span>
+                                    <span class="font-bold text-secondary">22% YoY</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold hover:opacity-90 transition-opacity mt-auto">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Property 3 -->
+                    <div class="liquid-glass rounded-2xl md:rounded-3xl overflow-hidden flex flex-col fade-in-up">
+                        <div class="h-48 md:h-56 bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center overflow-hidden relative">
+                            <div class="text-6xl opacity-30">🏢</div>
+                            <div class="absolute top-4 right-4 bg-secondary text-white px-4 py-2 rounded-full text-sm font-bold">Commercial</div>
+                        </div>
+                        <div class="p-6 md:p-8 flex-1 flex flex-col gap-4">
+                            <h3 class="font-headline-md text-primary">Industrial Zone Tract</h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-on-surface-variant">Size:</span>
+                                    <span class="font-bold">3 Acres</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-on-surface-variant">Price:</span>
+                                    <span class="font-bold">₹60 Lakhs</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-on-surface-variant">Appreciation:</span>
+                                    <span class="font-bold text-secondary">25% YoY</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold hover:opacity-90 transition-opacity mt-auto">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Timeline Section -->
+        <section id="process" class="py-20 md:py-28 px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 md:mb-20">
+                    <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-primary mb-6">Simple Investment Process</h2>
+                    <p class="text-body-lg text-on-surface-variant max-w-3xl mx-auto">
+                        From discovery to registration, we handle every step with transparency and expertise.
+                    </p>
+                </div>
+
+                <div class="space-y-6 md:space-y-8">
+                    <!-- Step 1 -->
+                    <div class="timeline-step relative pl-12 md:pl-16 flex gap-6 fade-in-up">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-primary text-on-primary font-bold text-lg">1</div>
+                        </div>
+                        <div class="liquid-glass rounded-2xl p-6 md:p-8 flex-1">
+                            <h3 class="font-headline-md text-primary mb-2">Discovery & Consultation</h3>
+                            <p class="text-on-surface-variant">Initial consultation to understand your investment goals, budget, and preferences. Zero-pressure personalized guidance.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="timeline-step relative pl-12 md:pl-16 flex gap-6 fade-in-up">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-secondary text-white font-bold text-lg">2</div>
+                        </div>
+                        <div class="liquid-glass rounded-2xl p-6 md:p-8 flex-1">
+                            <h3 class="font-headline-md text-primary mb-2">Property Verification (7-10 Days)</h3>
+                            <p class="text-on-surface-variant">Complete 12-point legal verification including document tracing, boundary survey, and encumbrance certification.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="timeline-step relative pl-12 md:pl-16 flex gap-6 fade-in-up">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-primary text-on-primary font-bold text-lg">3</div>
+                        </div>
+                        <div class="liquid-glass rounded-2xl p-6 md:p-8 flex-1">
+                            <h3 class="font-headline-md text-primary mb-2">Agreement & Payment</h3>
+                            <p class="text-on-surface-variant">Sign the investment agreement with transparent terms. Flexible payment options with bank-linked documentation.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="timeline-step relative pl-12 md:pl-16 flex gap-6 fade-in-up">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-secondary text-white font-bold text-lg">4</div>
+                        </div>
+                        <div class="liquid-glass rounded-2xl p-6 md:p-8 flex-1">
+                            <h3 class="font-headline-md text-primary mb-2">Registration (2-3 Days)</h3>
+                            <p class="text-on-surface-variant">Fast-track registration handled by our legal team. Your deed registered and delivered securely.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="timeline-step relative pl-12 md:pl-16 flex gap-6 fade-in-up">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-full bg-primary text-on-primary font-bold text-lg">5</div>
+                        </div>
+                        <div class="liquid-glass rounded-2xl p-6 md:p-8 flex-1">
+                            <h3 class="font-headline-md text-primary mb-2">Lifetime Support</h3>
+                            <p class="text-on-surface-variant">Post-purchase surveys, maintenance, encroachment monitoring, and periodic value assessments—forever.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-20 md:py-28 px-margin-mobile md:px-margin-desktop">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16 md:mb-20">
+                    <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-primary mb-6">What Our Investors Say</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="liquid-glass rounded-2xl md:rounded-3xl p-6 md:p-10 space-y-6 flex flex-col justify-between fade-in-up">
+                        <div class="flex gap-1">
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                        </div>
+                        <p class="italic text-lg text-on-surface-variant leading-relaxed">"Shrishti Realestate transformed my investment journey. The transparency and support are unmatched. My property appreciated 30% in just 2 years!"</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-secondary/20 flex items-center justify-center font-bold text-secondary text-lg">SM</div>
+                            <div>
+                                <div class="font-bold">Senthil M.</div>
+                                <div class="text-sm text-on-surface-variant">Business Owner, Erode</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="liquid-glass rounded-2xl md:rounded-3xl p-6 md:p-10 space-y-6 flex flex-col justify-between fade-in-up">
+                        <div class="flex gap-1">
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                        </div>
+                        <p class="italic text-lg text-on-surface-variant leading-relaxed">"Being an NRI, I was skeptical about investing remotely. Shrishti handled everything seamlessly with perfect documentation and regular updates."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-secondary/20 flex items-center justify-center font-bold text-secondary text-lg">AP</div>
+                            <div>
+                                <div class="font-bold">Ananya Prabhu</div>
+                                <div class="text-sm text-on-surface-variant">Architect, Bangalore</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="liquid-glass rounded-2xl md:rounded-3xl p-6 md:p-10 space-y-6 flex flex-col justify-between fade-in-up">
+                        <div class="flex gap-1">
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                        </div>
+                        <p class="italic text-lg text-on-surface-variant leading-relaxed">"Their legal team's thoroughness gave me complete peace of mind. No surprises, no hidden costs, just honest service. Highly recommended!"</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-secondary/20 flex items-center justify-center font-bold text-secondary text-lg">RK</div>
+                            <div>
+                                <div class="font-bold">Rajesh Kumar</div>
+                                <div class="text-sm text-on-surface-variant">Software Engineer, Bangalore</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="liquid-glass rounded-2xl md:rounded-3xl p-6 md:p-10 space-y-6 flex flex-col justify-between fade-in-up">
+                        <div class="flex gap-1">
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                            <span class="material-symbols-outlined text-secondary">star</span>
+                        </div>
+                        <p class="italic text-lg text-on-surface-variant leading-relaxed">"The after-sales support is exceptional. They still monitor my property for encroachments and send annual appreciation reports. This is luxury service!"</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-secondary/20 flex items-center justify-center font-bold text-secondary text-lg">VP</div>
+                            <div>
+                                <div class="font-bold">Priya Verma</div>
+                                <div class="text-sm text-on-surface-variant">Entrepreneur, Chennai</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 md:py-28 px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-primary text-center mb-16 md:mb-20">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <!-- Q1 -->
+                    <details class="group liquid-glass rounded-2xl overflow-hidden fade-in-up" open>
+                        <summary class="flex justify-between items-center p-6 md:p-8 cursor-pointer font-bold text-primary list-none hover:bg-primary/5 transition-colors">
+                            <span class="text-left">What is Shrishti Realestate's verification process?</span>
+                            <span class="material-symbols-outlined transition-transform group-open:rotate-180 flex-shrink-0">expand_more</span>
+                        </summary>
+                        <div class="px-6 md:px-8 pb-6 text-on-surface-variant leading-relaxed">
+                            We follow a rigorous 12-point legal and physical verification process, including parent document tracing for 30 years, survey boundary checks, encumbrance verification, and tax clearance. Every property is verified end-to-end.
+                        </div>
+                    </details>
+
+                    <!-- Q2 -->
+                    <details class="group liquid-glass rounded-2xl overflow-hidden fade-in-up">
+                        <summary class="flex justify-between items-center p-6 md:p-8 cursor-pointer font-bold text-primary list-none hover:bg-primary/5 transition-colors">
+                            <span class="text-left">Do you charge brokerage?</span>
+                            <span class="material-symbols-outlined transition-transform group-open:rotate-180 flex-shrink-0">expand_more</span>
+                        </summary>
+                        <div class="px-6 md:px-8 pb-6 text-on-surface-variant leading-relaxed">
+                            No hidden charges. We work as consultants, ensuring you pay the fair market value without any broker markups. Our pricing is transparent and competitive.
+                        </div>
+                    </details>
+
+                    <!-- Q3 -->
+                    <details class="group liquid-glass rounded-2xl overflow-hidden fade-in-up">
+                        <summary class="flex justify-between items-center p-6 md:p-8 cursor-pointer font-bold text-primary list-none hover:bg-primary/5 transition-colors">
+                            <span class="text-left">Can NRIs invest through Shrishti Realestate?</span>
+                            <span class="material-symbols-outlined transition-transform group-open:rotate-180 flex-shrink-0">expand_more</span>
+                        </summary>
+                        <div class="px-6 md:px-8 pb-6 text-on-surface-variant leading-relaxed">
+                            Absolutely! We have a dedicated NRI desk handling remote documentation, POA management, and repatriation-compliant transactions. Investment from abroad is seamless.
+                        </div>
+                    </details>
+
+                    <!-- Q4 -->
+                    <details class="group liquid-glass rounded-2xl overflow-hidden fade-in-up">
+                        <summary class="flex justify-between items-center p-6 md:p-8 cursor-pointer font-bold text-primary list-none hover:bg-primary/5 transition-colors">
+                            <span class="text-left">Which regions do you cover?</span>
+                            <span class="material-symbols-outlined transition-transform group-open:rotate-180 flex-shrink-0">expand_more</span>
+                        </summary>
+                        <div class="px-6 md:px-8 pb-6 text-on-surface-variant leading-relaxed">
+                            We specialize in premium zones across Tamil Nadu (Coimbatore, Ooty, Salem, Erode), Karnataka high-growth areas, and select zones in Andhra Pradesh with strong appreciation potential.
+                        </div>
+                    </details>
+
+                    <!-- Q5 -->
+                    <details class="group liquid-glass rounded-2xl overflow-hidden fade-in-up">
+                        <summary class="flex justify-between items-center p-6 md:p-8 cursor-pointer font-bold text-primary list-none hover:bg-primary/5 transition-colors">
+                            <span class="text-left">Do you provide post-purchase support?</span>
+                            <span class="material-symbols-outlined transition-transform group-open:rotate-180 flex-shrink-0">expand_more</span>
+                        </summary>
+                        <div class="px-6 md:px-8 pb-6 text-on-surface-variant leading-relaxed">
+                            Yes, lifetime support includes land survey, stone fencing, layout planning, and periodic encroachment checks to protect your investment. We're with you forever.
+                        </div>
+                    </details>
+
+                    <!-- Q6 -->
+                    <details class="group liquid-glass rounded-2xl overflow-hidden fade-in-up">
+                        <summary class="flex justify-between items-center p-6 md:p-8 cursor-pointer font-bold text-primary list-none hover:bg-primary/5 transition-colors">
+                            <span class="text-left">How long does registration take?</span>
+                            <span class="material-symbols-outlined transition-transform group-open:rotate-180 flex-shrink-0">expand_more</span>
+                        </summary>
+                        <div class="px-6 md:px-8 pb-6 text-on-surface-variant leading-relaxed">
+                            After due diligence (7-10 days), registration typically completes in 2-3 working days depending on sub-registrar office slots. We handle all legwork.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="py-20 md:py-32 px-margin-mobile md:px-margin-desktop">
+            <div class="max-w-5xl mx-auto p-8 md:p-16 lg:p-20 liquid-glass rounded-3xl md:rounded-[3rem] text-center space-y-8 relative overflow-hidden">
+                <!-- Decorative Elements -->
+                <div class="absolute -top-32 -right-32 w-96 h-96 bg-secondary/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+
+                <div class="relative z-10">
+                    <h2 class="font-display-lg text-display-lg-mobile md:text-headline-lg text-primary mb-6">Secure Your Legacy Today</h2>
+                    <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-8 leading-relaxed">
+                        Join 1500+ satisfied investors who found their perfect ground with Shrishti Realestate. Let's discuss your investment goals over a personalized consultation.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button class="btn-glow bg-primary text-on-primary px-8 md:px-12 py-4 md:py-5 rounded-full font-bold text-lg liquid-shake flex items-center justify-center gap-3 hover:opacity-90 transition-opacity">
+                            <span class="material-symbols-outlined">chat</span>
+                            WhatsApp Expert
+                        </button>
+                        <button class="bg-secondary text-white px-8 md:px-12 py-4 md:py-5 rounded-full font-bold text-lg liquid-shake flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transition-shadow">
+                            <span class="material-symbols-outlined">call</span>
+                            Request Callback
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-highest w-full py-12 md:py-16 border-t border-outline-variant">
+        <div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-8 max-w-container-max mx-auto">
+            <div class="space-y-4 text-center md:text-left">
+                <div class="font-display-lg text-headline-md md:text-headline-lg text-primary tracking-tight font-bold">
+                    Shrishti <span class="text-secondary">Realestate</span>
+                </div>
+                <p class="font-body-md text-on-surface-variant">© 2024 Shrishti Realestate. All Rights Reserved.</p>
+            </div>
+            <div class="flex flex-wrap justify-center md:justify-end gap-6 md:gap-8">
+                <a class="text-on-surface-variant hover:text-secondary transition-colors font-medium" href="#">Privacy Policy</a>
+                <a class="text-on-surface-variant hover:text-secondary transition-colors font-medium" href="#">Terms of Service</a>
+                <a class="text-on-surface-variant hover:text-secondary transition-colors font-medium" href="#">LinkedIn</a>
+                <a class="text-on-surface-variant hover:text-secondary transition-colors font-medium" href="#">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
         // Smooth reveal animations for scroll
         const observerOptions = {
-            threshold: 0.1
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.add('visible');
                     entry.target.classList.remove('opacity-0', 'translate-y-10');
                 }
             });
         }, observerOptions);
 
-        document.querySelectorAll('.liquid-glass').forEach(el => {
-            el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
+        // Observe all fade-in-up elements
+        document.querySelectorAll('.fade-in-up').forEach(el => {
             observer.observe(el);
         });
+
+        // Observe all liquid-glass elements
+        document.querySelectorAll('.liquid-glass').forEach(el => {
+            if (!el.classList.contains('fade-in-up')) {
+                el.classList.add('fade-in-up');
+                observer.observe(el);
+            }
+        });
+
+        // Mobile menu toggle
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.innerHTML.includes('menu')) {
+                btn.addEventListener('click', () => {
+                    console.log('Mobile menu toggled');
+                });
+            }
+        });
+
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
     </script>
-</body></html>
+</body>
+</html>
